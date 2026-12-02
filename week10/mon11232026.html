@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Form</title>
+    <style>
+        label {
+            display: block;
+            margin-bottom: .25em;
+        }
+        input :not(.crust) {
+            width: 100%;
+            font-size: inherit;
+            padding: .4em;
+            margin-bottom: .5em;
+        }
+        button {
+            font-size: inherit;
+            font-weight: bold;
+            width: 8em;
+            padding: .5em;
+            color: white;
+            background-color: forestgreen;
+        }
+        button:hover {
+            color: black;
+            background: lightgreen;
+        }
+        input, button {
+            border-radius: 5px;
+        }
+        div select {
+            width: 100%;
+            font-size: inherit;
+            padding: .2em;
+            margin-bottom: .5em;
+        }
+        div input {
+            margin-right: .5em;
+        }
+    </style>
+</head>
+<body>
+    <header></header>
+    <main>
+        <section>
+            <form action="submit.html" method="post">
+                <div>
+                    <label for="email">Email:</label>
+                    <input type="text" id="email" name="email" required
+                        value="@example.com"
+                        pattern="[a-zA-Z]+[\@][a-zA-Z]+[\.][a-z]{3}[\.][a-z]{2}"
+                        title="Must be johndoe@example.com.us"
+                    >
+                </div>
+                <div>
+                    <label for="first_name">First name:</label>
+                    <input type="text" id="first_name" name="first_name" value="John" required
+                        pattern="[A-Z][a-zA-Z]*"
+                        title="Must be a Firstname"
+                    >
+                </div>
+                <div>
+                    <label for="phone">Phone:</label>
+                    <input type="tel" id="phone" name="phone" required
+                        pattern="\d{3}[\-]\d{3}[\-]\d{4}"
+                        title="Must be 999-999-9999">
+                </div>
+                <div class="crust">
+                    <h3>Crust</h3>
+                    <input type="radio" name="crust" id="crust1" value="thin">
+                    <label for="crust1">Thin Crust</label>
+                    <input type="radio" name="crust" id="crust2" value="thick">
+                    <label for="crust2">Thick Crust</label>
+                    <input type="radio" name="crust" id="crust3" value="garlic">
+                    <label for="crust3">Garlic Crust</label>
+                    <input type="radio" name="crust" id="crust4" value="stuffed" checked>
+                    <label for="crust4">Stuffed  Crust</label>
+                </div>
+                <hr>
+                <div>
+                    <label for="crust">Crust Style:</label>
+                    <select id="crust" name="crust">
+                        <option value="" selected disabled>Select a crust</option>
+                        <option value="thin">Thin Crust</option>
+                        <option value="thick">Thick Crust</option>
+                        <option value="garlic">Garlic Crust</option>
+                        <option value="stuffed">Stuffed Crust</option>
+                    </select>
+                </div>
+                <div>
+                    <button type="submit">Submit</button>
+                    <button type="reset">Reset</button>
+                </div>
+            </form>
+        </section>
+        <aside></aside>
+    </main>
+    <footer></footer>
+</body>
+</html>

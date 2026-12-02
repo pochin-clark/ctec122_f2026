@@ -29,6 +29,36 @@
                 padding: 0;
             }
         }
+        section {
+            container-type: inline-size;
+            container-name: tickets;
+
+            /* container: tickets / inline-size; ** text flow ** */
+            /* container: tickets / size; ** both width & height ** */
+        }
+        .tickets {
+            display: flex;
+            flex-direction: column;
+            padding: 0 3em;
+            & a {
+                display: block;
+                padding: .75em;
+                margin: .25em 0;
+                text-decoration: none;
+                color: teal;
+                font-size: 18px;
+                font-weight: normal;
+                /* background: url("https://media.istockphoto.com/id/484126086/photo/old-blank-ticket.jpg?s=2048x2048&w=is&k=20&c=W4N_pf9qRkrPeWdLoBgdfc5c4vbSAjkYgIjQAohg6_k=") no-repeat; */
+                /* background: url("ticket1.jpg") no-repeat; */
+                background: url("https://media.istockphoto.com/id/484126086/photo/old-blank-ticket.jpg") no-repeat;
+                min-height: 300px;
+            }
+            & a:hover, a:focus {
+                color: yellow;
+                /* background: */
+                background: url("https://cdn2.thecatapi.com/images/c1i.jpg") no-repeat;
+            }
+        }
         .menu {
             position: absolute;  /* in relation to .navbar */
             left: 0;
@@ -47,6 +77,15 @@
                 display: block;
             }
         }
+        .submenu {
+            position: absolute;
+            top: 0;
+            left: 100%;
+            background-color: teal;
+            color: yellow;
+            width: 150;
+            display: none;
+        }
         #checkbox-toggle { display: none; } /* checkbox alway hidden */
         .menu-btn {                         /* show menu button */
             display: block;
@@ -62,7 +101,20 @@
             content: "\2716"; /* close (x) symbol */
         }
 
+        @container tickets (min-width: 450px) {
+            .tickets {
+                flex-direction: row;
+                flex-wrap: wrap;
+                justify-content: center;
+                padding: 0;
+                & a {
+                    flex-basis: 45cqw;
+                }
+            }
+        }
+
         @media only screen and (min-width: 750px) {
+                    /* screen, print and (orientation: landscape) { */
             .menu {
                 position: relative;
                 display: flex;
@@ -70,6 +122,14 @@
             }
             .menu-btn { display: none; }
             /* #checkbox-toggle:checked ~ .menu { display: flex; } */
+            .menu li:has(.submenu) small::after {
+                content: "\25bc"; /* down triangle */
+            }
+            .submenu {
+                top: auto;
+                left: 0;
+                width: 200%;
+            }
         }
     </style>
 </head>
@@ -92,6 +152,18 @@
             <li><a href="#">About Us</a></li>
         </ul>
     </nav>
-    <main><section></section><aside></aside></main><footer></footer>
+    <main>
+        <section>
+            <h1>Choose a Ticket</h1>
+            <div class="tickets">
+                <a href="tickets/brancaccio">October: <br>David Brancaccio</a>
+                <a href="tickets/tynan">April: <br>Ronan Tynan</a>
+                <a href="tickets/rosy">September:<br>Rosy</a>
+                <a href="tickets/connelious">January:<br>Connelious</a>
+                <a href="tickets/joel">July:<br>Joel</a>
+            </div>
+        </section>
+        <aside></aside>
+    </main><footer></footer>
 </body>
 </html>
